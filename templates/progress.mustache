@@ -1,0 +1,54 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_teamready/progress
+
+    Sentence and table with the progress of each team.
+
+    Example context (json):
+    {
+        "summary": "18 of 24 students have handed in.", "hasteams": true, "showcard": true, "nogroup": false,
+        "teams": [{"name": "Team 1", "members": 5, "finished": "4 of 5", "solved": "3 of 10", "solvedpercent": 30, "points": "10 of 40"}]
+    }
+}}
+{{#nogroup}}<p class="alert alert-info">{{#str}} nogroup, mod_teamready {{/str}}</p>{{/nogroup}}
+{{#hasteams}}
+<table class="table generaltable mod-teamready-table">
+    <thead><tr>
+        <th scope="col">{{#str}} col:team, mod_teamready {{/str}}</th>
+        <th scope="col">{{#str}} col:students, mod_teamready {{/str}}</th>
+        <th scope="col">{{#str}} col:handedin, mod_teamready {{/str}}</th>
+        {{#showcard}}
+        <th scope="col">{{#str}} col:solved, mod_teamready {{/str}}</th>
+        <th scope="col">{{#str}} col:points, mod_teamready {{/str}}</th>
+        {{/showcard}}
+    </tr></thead>
+    <tbody>
+        {{#teams}}
+        <tr>
+            <th scope="row">{{{name}}}</th>
+            <td data-label="{{#str}} col:students, mod_teamready {{/str}}">{{members}}</td>
+            <td data-label="{{#str}} col:handedin, mod_teamready {{/str}}">{{finished}}</td>
+            {{#showcard}}
+            <td data-label="{{#str}} col:solved, mod_teamready {{/str}}"><span class="mod-teamready-share"><span class="mod-teamready-bar" aria-hidden="true"><span style="width: {{solvedpercent}}%"></span></span>{{solved}}</span></td>
+            <td data-label="{{#str}} col:points, mod_teamready {{/str}}">{{points}}</td>
+            {{/showcard}}
+        </tr>
+        {{/teams}}
+    </tbody>
+</table>
+{{/hasteams}}

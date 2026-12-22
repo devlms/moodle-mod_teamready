@@ -1,0 +1,74 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_teamready/results
+
+    Results per question and per student.
+
+    Example context (json):
+    {
+        "started": true, "nogroup": false, "grades": "Grades have not been sent yet.",
+        "questions": [{"slot": 1, "text": "Which cells make insulin?", "appeals": 1, "hasalone": true, "alone": 40, "alonetext": "8 of 20",
+            "hasfirst": true, "first": 75, "firsttext": "3 of 4"}],
+        "haspeople": true, "people": [{"picture": "", "name": "Ines Moreau", "team": "Team 1", "alone": "4 of 10", "auto": true, "points": "20 of 40"}]
+    }
+}}
+<div class="mod-teamready">
+    <p>{{grades}}</p>
+    {{#nogroup}}<p class="alert alert-info">{{#str}} nogroup, mod_teamready {{/str}}</p>{{/nogroup}}
+    <h4>{{#str}} results:questions, mod_teamready {{/str}}</h4>
+    <p>{{#str}} results:questionshelp, mod_teamready {{/str}}</p>
+    <table class="table generaltable mod-teamready-table">
+        <thead><tr>
+            <th scope="col">{{#str}} col:question, mod_teamready {{/str}}</th>
+            <th scope="col">{{#str}} col:alone, mod_teamready {{/str}}</th>
+            <th scope="col">{{#str}} col:first, mod_teamready {{/str}}</th>
+            <th scope="col">{{#str}} nav:appeals, mod_teamready {{/str}}</th>
+        </tr></thead>
+        <tbody>
+            {{#questions}}
+            <tr>
+                <th scope="row">{{slot}}. {{text}}</th>
+                <td data-label="{{#str}} col:alone, mod_teamready {{/str}}"><div>{{#hasalone}}<span class="mod-teamready-share"><span class="mod-teamready-bar is-alone" aria-hidden="true"><span style="width: {{alone}}%"></span></span>{{alone}}%</span> <span class="mod-teamready-note">{{alonetext}}</span>{{/hasalone}}{{^hasalone}}{{#str}} none, mod_teamready {{/str}}{{/hasalone}}</div></td>
+                <td data-label="{{#str}} col:first, mod_teamready {{/str}}"><div>{{#hasfirst}}<span class="mod-teamready-share"><span class="mod-teamready-bar is-first" aria-hidden="true"><span style="width: {{first}}%"></span></span>{{first}}%</span> <span class="mod-teamready-note">{{firsttext}}</span>{{/hasfirst}}{{^hasfirst}}{{#str}} none, mod_teamready {{/str}}{{/hasfirst}}</div></td>
+                <td data-label="{{#str}} nav:appeals, mod_teamready {{/str}}">{{appeals}}</td>
+            </tr>
+            {{/questions}}
+        </tbody>
+    </table>
+    {{#haspeople}}
+    <h4>{{#str}} results:people, mod_teamready {{/str}}</h4>
+    <table class="table generaltable mod-teamready-table">
+        <thead><tr>
+            <th scope="col">{{#str}} col:student, mod_teamready {{/str}}</th>
+            <th scope="col">{{#str}} col:team, mod_teamready {{/str}}</th>
+            <th scope="col">{{#str}} col:individual, mod_teamready {{/str}}</th>
+            <th scope="col">{{#str}} col:teampoints, mod_teamready {{/str}}</th>
+        </tr></thead>
+        <tbody>
+            {{#people}}
+            <tr>
+                <th scope="row"><span class="mod-teamready-person"><span aria-hidden="true">{{{picture}}}</span>{{name}}</span></th>
+                <td data-label="{{#str}} col:team, mod_teamready {{/str}}">{{{team}}}{{^team}}{{#str}} none, mod_teamready {{/str}}{{/team}}</td>
+                <td data-label="{{#str}} col:individual, mod_teamready {{/str}}"><div>{{alone}}{{^alone}}{{#str}} none, mod_teamready {{/str}}{{/alone}}{{#auto}} <span class="mod-teamready-note">{{#str}} results:auto, mod_teamready {{/str}}</span>{{/auto}}</div></td>
+                <td data-label="{{#str}} col:teampoints, mod_teamready {{/str}}">{{points}}{{^points}}{{#str}} none, mod_teamready {{/str}}{{/points}}</td>
+            </tr>
+            {{/people}}
+        </tbody>
+    </table>
+    {{/haspeople}}
+</div>

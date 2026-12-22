@@ -1,0 +1,590 @@
+/* Team readiness test. Colours come from the theme, so dark themes work too. */
+.mod-teamready {
+    --tr-line: var(--bs-border-color, #dee2e6);
+    --tr-soft: var(--bs-tertiary-bg, #f8f9fa);
+    --tr-muted: var(--bs-secondary-color, #5c636a);
+    --tr-text: var(--bs-body-color, #1d2125);
+    --tr-page: var(--bs-body-bg, #fff);
+    --tr-foil: var(--bs-secondary-bg, #e2e4e6);
+    --tr-good: var(--bs-success-text-emphasis, #1f5c2e);
+    --tr-good-bg: var(--bs-success-bg-subtle, #e3f2e6);
+}
+
+.mod-teamready-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.mod-teamready h4 {
+    font-size: 1.125rem;
+}
+
+.mod-teamready-note {
+    display: block;
+    color: var(--tr-muted);
+    font-size: .875rem;
+}
+
+/* Phases. */
+.mod-teamready-phases {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin: 0 0 1.5rem;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--tr-line);
+    border-radius: .5rem;
+    overflow: hidden;
+}
+
+.mod-teamready-phases li {
+    padding: .625rem .875rem;
+    color: var(--tr-muted);
+}
+
+.mod-teamready-phases li + li {
+    border-inline-start: 1px solid var(--tr-line);
+}
+
+.mod-teamready-phases .is-now {
+    background: var(--tr-foil);
+    color: var(--tr-text);
+}
+
+.mod-teamready-phase {
+    display: block;
+    font-weight: 600;
+}
+
+.mod-teamready-state {
+    font-size: .875rem;
+}
+
+/* What to do next. */
+.mod-teamready-next {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.mod-teamready-next > :first-child {
+    flex: 1 1 22rem;
+    max-width: 42rem;
+}
+
+.mod-teamready-next p {
+    margin: 0;
+}
+
+.mod-teamready-next .mod-teamready-summary {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.mod-teamready-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.mod-teamready-warnings {
+    margin: 0 0 1.5rem;
+    padding: .75rem 1rem;
+    list-style: none;
+    border: 1px solid var(--bs-warning-border-subtle, #e5d08b);
+    border-radius: .5rem;
+    background: var(--bs-warning-bg-subtle, #fff8e1);
+    color: var(--bs-warning-text-emphasis, #4d3b00);
+}
+
+.mod-teamready-warnings a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+.mod-teamready-notice {
+    padding: 2rem 1rem;
+    border: 1px solid var(--tr-line);
+    border-radius: .5rem;
+    text-align: center;
+}
+
+.mod-teamready-alone {
+    font-weight: 600;
+}
+
+/* Tables. */
+.mod-teamready-table th[scope="row"] {
+    font-weight: 600;
+}
+
+.mod-teamready-bar {
+    display: inline-block;
+    width: 5rem;
+    height: .5rem;
+    margin-inline-end: .5rem;
+    border-radius: .25rem;
+    background: var(--tr-foil);
+    overflow: hidden;
+}
+
+.mod-teamready-bar > span {
+    display: block;
+    height: 100%;
+    background: var(--tr-muted);
+}
+
+.mod-teamready-bar.is-first > span {
+    background: var(--tr-text);
+}
+
+.mod-teamready-share {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+.mod-teamready-table + h4 {
+    margin-top: 2rem;
+}
+
+.mod-teamready-people {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1rem;
+}
+
+.mod-teamready-person {
+    display: inline-flex;
+    align-items: center;
+    gap: .375rem;
+}
+
+.mod-teamready-person .userpicture,
+.mod-teamready-person .userinitials {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin: 0;
+    font-size: .6875rem;
+}
+
+/* A question: the individual test, the card and an appeal. */
+.mod-teamready-question {
+    margin: 0 0 1.5rem;
+    padding: 1rem;
+    border: 1px solid var(--tr-line);
+    border-radius: .5rem;
+    min-width: 0;
+}
+
+.mod-teamready-question legend {
+    float: inline-start;
+    width: 100%;
+    margin: 0 0 .5rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+.mod-teamready-question legend + * {
+    clear: both;
+}
+
+.mod-teamready-qhead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .25rem 1rem;
+    margin-bottom: .5rem;
+}
+
+.mod-teamready-qhead h4 {
+    margin: 0;
+}
+
+.mod-teamready-worth {
+    color: var(--tr-muted);
+}
+
+.mod-teamready-text {
+    margin-bottom: 1rem;
+    overflow-wrap: anywhere;
+}
+
+.mod-teamready-text img,
+.mod-teamready-answer img {
+    max-width: 100%;
+    height: auto;
+}
+
+.mod-teamready-text > :last-child,
+.mod-teamready-answer > p:last-of-type {
+    margin-bottom: 0;
+}
+
+.mod-teamready-options {
+    display: grid;
+    gap: .5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.mod-teamready-options > li,
+.mod-teamready-choice {
+    display: grid;
+    grid-template-columns: 1.5rem minmax(0, 1fr) 9.5rem;
+    align-items: center;
+    gap: .25rem .75rem;
+    margin: 0;
+    padding: .5rem .5rem .5rem .75rem;
+    border: 1px solid var(--tr-line);
+    border-radius: .375rem;
+}
+
+[dir="rtl"] .mod-teamready-options > li,
+[dir="rtl"] .mod-teamready-choice {
+    padding: .5rem .75rem .5rem .5rem;
+}
+
+.mod-teamready-choice {
+    grid-template-columns: 1.25rem 1.25rem minmax(0, 1fr);
+    min-height: 2.75rem;
+    cursor: pointer;
+}
+
+.mod-teamready-choice input {
+    width: 1.125rem;
+    height: 1.125rem;
+    margin: 0;
+}
+
+.mod-teamready-choice:has(input:checked) {
+    border-color: var(--tr-text);
+    background: var(--tr-soft);
+}
+
+.mod-teamready-choice:focus-within {
+    outline: 2px solid var(--tr-text);
+    outline-offset: 2px;
+}
+
+.mod-teamready-letter {
+    font-weight: 600;
+}
+
+.mod-teamready-answer {
+    overflow-wrap: anywhere;
+}
+
+.mod-teamready-options > .is-wrong {
+    background: var(--tr-soft);
+    color: var(--tr-muted);
+}
+
+.mod-teamready-options > .is-right {
+    border-color: var(--tr-good);
+    background: var(--tr-good-bg);
+}
+
+.mod-teamready-foil {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.mod-teamready-scratch {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: .375rem .75rem;
+    border: 1px dashed var(--tr-muted);
+    border-radius: .25rem;
+    background: var(--tr-foil);
+    color: var(--tr-text);
+}
+
+.mod-teamready-scratch:hover {
+    border-style: solid;
+    border-color: var(--tr-text);
+}
+
+.mod-teamready-scratch:focus-visible {
+    outline: 2px solid var(--tr-text);
+    outline-offset: 2px;
+}
+
+.mod-teamready-mark {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    gap: .375rem;
+    font-weight: 600;
+}
+
+.mod-teamready .mod-teamready-foil .mod-teamready-mark .icon {
+    margin: 0;
+    color: inherit;
+}
+
+.mod-teamready-mark.is-right {
+    color: var(--tr-good);
+}
+
+.mod-teamready-confirm {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+    padding-top: .5rem;
+    border-top: 1px solid var(--tr-line);
+}
+
+.mod-teamready-confirm > span {
+    flex: 1 1 14rem;
+}
+
+.mod-teamready-options > .is-picked {
+    border-color: var(--tr-text);
+}
+
+.mod-teamready-total {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .25rem 1rem;
+}
+
+.mod-teamready-total strong {
+    font-size: 1.25rem;
+}
+
+.mod-teamready-teamhead {
+    margin-bottom: 1rem;
+}
+
+.mod-teamready-teamhead h3,
+.mod-teamready-teamhead p {
+    margin: 0;
+}
+
+.mod-teamready-handin p {
+    margin-bottom: .5rem;
+}
+
+/* Appeals. */
+.mod-teamready-appeal,
+.mod-teamready-decided {
+    margin-top: 1rem;
+}
+
+.mod-teamready-appeal form,
+.mod-teamready-decide {
+    display: grid;
+    justify-items: start;
+    gap: .5rem;
+    max-width: 42rem;
+    margin-top: .75rem;
+}
+
+.mod-teamready-question summary {
+    width: fit-content;
+    padding: .25rem 0;
+}
+
+.mod-teamready-quote {
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.mod-teamready-reason {
+    margin-bottom: .25rem;
+    font-size: 1.0625rem;
+}
+
+/* Questions and teams. */
+.mod-teamready-picked,
+.mod-teamready-available {
+    margin: 0 0 1.5rem;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--tr-line);
+    border-radius: .5rem;
+}
+
+.mod-teamready-picked {
+    counter-reset: tr;
+}
+
+.mod-teamready-picked > li {
+    counter-increment: tr;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 1rem;
+    padding: .75rem 1rem;
+}
+
+.mod-teamready-picked > li::before {
+    content: counter(tr);
+    min-width: 1.25rem;
+    font-weight: 600;
+}
+
+.mod-teamready-picked > li > div {
+    flex: 1 1 14rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.mod-teamready-picked > li + li,
+.mod-teamready-available > li + li {
+    border-top: 1px solid var(--tr-line);
+}
+
+.mod-teamready-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .375rem;
+}
+
+.mod-teamready-tools .icon {
+    margin: 0;
+}
+
+.mod-teamready-available label {
+    display: flex;
+    align-items: baseline;
+    gap: .75rem;
+    margin: 0;
+    padding: .625rem 1rem;
+    overflow-wrap: anywhere;
+}
+
+.mod-teamready-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem .75rem;
+    margin-bottom: 1rem;
+}
+
+.mod-teamready-filter label {
+    margin: 0;
+}
+
+.mod-teamready-filter select {
+    flex: 0 1 26rem;
+    width: auto;
+    min-width: 0;
+}
+
+.mod-teamready-filter input[type="number"] {
+    width: 6rem;
+}
+
+.mod-teamready-todo {
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    border: 1px solid var(--tr-line);
+    border-radius: .5rem;
+}
+
+.mod-teamready-todo > :last-child {
+    margin-bottom: 0;
+}
+
+@media (max-width: 767.98px) {
+    .mod-teamready-phases {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .mod-teamready-phases li:nth-child(3) {
+        border-inline-start: 0;
+    }
+
+    .mod-teamready-phases li:nth-child(n + 3) {
+        border-top: 1px solid var(--tr-line);
+    }
+
+    .mod-teamready-options > li {
+        grid-template-columns: 1.25rem minmax(0, 1fr) auto;
+    }
+
+    /* A mark goes under the text, so that a long option keeps its width. */
+    .mod-teamready-options > .is-right .mod-teamready-foil,
+    .mod-teamready-options > .is-wrong .mod-teamready-foil {
+        grid-column: 2 / -1;
+        justify-content: flex-start;
+    }
+
+    .mod-teamready-options > .is-right .mod-teamready-answer,
+    .mod-teamready-options > .is-wrong .mod-teamready-answer {
+        grid-column: 2 / -1;
+    }
+
+    .mod-teamready-mark {
+        min-height: 0;
+    }
+
+    .mod-teamready-confirm > span {
+        flex-basis: 100%;
+    }
+
+    .mod-teamready-confirm > .btn {
+        min-height: 2.75rem;
+    }
+
+    .mod-teamready-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .mod-teamready-table,
+    .mod-teamready-table tbody,
+    .mod-teamready-table tr,
+    .mod-teamready-table th,
+    .mod-teamready-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .mod-teamready-table tr {
+        margin-bottom: .75rem;
+        padding: .75rem 1rem;
+        border: 1px solid var(--tr-line);
+        border-radius: .5rem;
+    }
+
+    .mod-teamready .mod-teamready-table tr > th,
+    .mod-teamready .mod-teamready-table tr > td {
+        padding: .25rem 0;
+        border: 0;
+        background: none;
+        box-shadow: none;
+    }
+
+    .mod-teamready-table td[data-label] {
+        display: grid;
+        grid-template-columns: 8.5rem minmax(0, 1fr);
+        gap: .75rem;
+    }
+
+    .mod-teamready-table td[data-label]::before {
+        content: attr(data-label);
+        color: var(--tr-muted);
+    }
+}

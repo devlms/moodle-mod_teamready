@@ -1,0 +1,264 @@
+<?php
+// This file is part of Moodle - https://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+
+/**
+ * French texts of mod_teamready.
+ *
+ * @package    mod_teamready
+ * @copyright  2026 DevLMS <contact@devlms.com>
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+defined('MOODLE_INTERNAL') || die();
+
+$string['advice:appeals'] = 'Les équipes peuvent maintenant contester une question par écrit. Répondez à leurs recours, puis fermez l\'activité.';
+$string['advice:closed'] = 'L\'activité est terminée. Les résultats montrent quelles questions reprendre en cours.';
+$string['advice:individual'] = 'Chaque étudiant répond seul et ne voit aucun résultat. L\'ouverture du test en équipe remet tous les tests encore ouverts, avec les réponses déjà enregistrées.';
+$string['advice:setup'] = 'Choisissez les questions et vérifiez les équipes. Ouvrez ensuite le test individuel.';
+$string['advice:team'] = 'Les équipes se mettent d\'accord sur une réponse et la grattent. Une mauvaise réponse coûte des points, puis elles réessaient.';
+$string['appeal:accepted'] = 'Recours accepté. Votre équipe obtient tous les points de cette question.';
+$string['appeal:change'] = 'Modifier le recours de votre équipe';
+$string['appeal:reason'] = 'Pourquoi la question ou sa réponse est-elle fausse ? Citez votre source, par exemple une page du cours.';
+$string['appeal:refused'] = 'Recours refusé. Les points ne changent pas.';
+$string['appeal:reply'] = 'Réponse de votre enseignant :';
+$string['appeal:saved'] = 'Le recours de votre équipe a été envoyé.';
+$string['appeal:send'] = 'Envoyer le recours';
+$string['appeal:waiting'] = 'Le recours de votre équipe attend la réponse de l\'enseignant.';
+$string['appeal:write'] = 'Contester cette question';
+$string['appeals:accept'] = 'Accepter et donner tous les points';
+$string['appeals:accepted'] = 'Accepté';
+$string['appeals:by'] = '{$a->name}, {$a->time}';
+$string['appeals:later'] = 'Les équipes pourront faire un recours quand la phase des recours sera ouverte.';
+$string['appeals:none'] = 'Aucune équipe n\'a envoyé de recours.';
+$string['appeals:question'] = 'Afficher la question et ce que l\'équipe a gratté';
+$string['appeals:refuse'] = 'Refuser';
+$string['appeals:refused'] = 'Refusé';
+$string['appeals:reply'] = 'Réponse à l\'équipe (facultatif)';
+$string['appeals:rule'] = 'Un recours accepté donne à cette équipe tous les points de la question ({$a}). Les notes individuelles ne changent pas.';
+$string['appeals:saved'] = 'Votre décision a été enregistrée.';
+$string['appeals:title'] = '{$a->team}, question {$a->slot}';
+$string['appeals:try'] = 'Essai {$a}';
+$string['appeals:waiting'] = 'En attente de votre réponse';
+$string['back:appeals'] = 'Rouvrir les recours';
+$string['back:individual'] = 'Revenir au test individuel';
+$string['back:setup'] = 'Revenir à la préparation';
+$string['back:team'] = 'Revenir au test en équipe';
+$string['card:by'] = 'Gratté par {$a}';
+$string['card:confirm'] = 'Gratter {$a->a} ? Une bonne réponse rapporte {$a->b} maintenant.';
+$string['card:earned'] = 'Points : {$a->a} sur {$a->b}';
+$string['card:faster'] = 'Un membre de votre équipe a gratté la question {$a} au même moment : rien n\'a été gratté pour vous. Regardez la carte et décidez à nouveau.';
+$string['card:intro'] = 'Mettez-vous d\'accord avant de gratter. Toute l\'équipe voit la même carte, et ce qui est gratté le reste.';
+$string['card:mine'] = 'Votre réponse individuelle';
+$string['card:next'] = 'Vaut maintenant : {$a}';
+$string['card:points'] = '{$a->a} points sur {$a->b}';
+$string['card:right'] = 'Bonne réponse';
+$string['card:scratch'] = 'Gratter';
+$string['card:scratchit'] = 'Gratter {$a}';
+$string['card:solved'] = '{$a->a} bonnes réponses trouvées sur {$a->b}';
+$string['card:wrong'] = 'Pas celle-ci';
+$string['col:alone'] = 'Juste seul';
+$string['col:first'] = 'Juste au premier grattage';
+$string['col:handedin'] = 'Remis';
+$string['col:individual'] = 'Test individuel';
+$string['col:members'] = 'Membres';
+$string['col:points'] = 'Points';
+$string['col:question'] = 'Question';
+$string['col:solved'] = 'Bonnes réponses trouvées';
+$string['col:student'] = 'Étudiant';
+$string['col:students'] = 'Étudiants';
+$string['col:team'] = 'Équipe';
+$string['col:teampoints'] = 'Points de l\'équipe';
+$string['completiondetail:individual'] = 'Remettre le test individuel';
+$string['completionindividual'] = 'L\'étudiant doit remettre le test individuel';
+$string['date:appeals'] = 'Ouverture des recours :';
+$string['date:closed'] = 'Fermeture :';
+$string['date:individual'] = 'Ouverture du test individuel :';
+$string['date:team'] = 'Ouverture du test en équipe :';
+$string['error:attempted'] = 'Des étudiants ont déjà commencé : l\'activité ne peut pas revenir à la préparation. Réinitialisez le cours pour recommencer.';
+$string['error:busy'] = 'Quelqu\'un d\'autre est en train de s\'en servir. Réessayez.';
+$string['error:dates'] = 'Chaque phase doit s\'ouvrir après la précédente.';
+$string['error:decided'] = 'L\'enseignant a déjà répondu à ce recours.';
+$string['error:everyoneplaced'] = 'Chaque étudiant a déjà une équipe.';
+$string['error:fullpoints'] = 'Votre équipe a déjà tous les points de cette question.';
+$string['error:grade'] = 'Saisissez un nombre de 0 à 10000.';
+$string['error:handedin'] = 'Vous avez déjà remis ce test.';
+$string['error:noquestions'] = 'Choisissez d\'abord au moins une question.';
+$string['error:notnow'] = 'Ce n\'est pas possible dans la phase actuelle. La page montre maintenant où en est l\'activité.';
+$string['error:notstarted'] = 'Vous n\'avez pas commencé ce test.';
+$string['error:notusable'] = 'La dernière version de cette question n\'a plus exactement une bonne réponse : elle ne peut pas être utilisée ici.';
+$string['error:otherteam'] = 'Vous ne pouvez traiter que les recours de vos propres groupes.';
+$string['error:phase'] = 'Cette phase n\'existe pas.';
+$string['error:points'] = 'Saisissez les points séparés par des virgules, le plus élevé d\'abord, par exemple 4,2,1,0. Le premier nombre doit être supérieur à 0.';
+$string['error:question'] = 'Cette question ou cette réponse n\'existe pas.';
+$string['error:reason'] = 'Expliquez pourquoi la question est fausse, en {$a} caractères au plus.';
+$string['error:scratchdone'] = 'C\'est déjà gratté, ou la bonne réponse est déjà trouvée.';
+$string['error:scratched'] = 'Une équipe a déjà gratté : l\'activité ne peut pas revenir au test individuel.';
+$string['error:started'] = 'Les questions ne peuvent plus changer une fois le test commencé.';
+$string['error:teamcount'] = 'Saisissez un nombre d\'équipes de 1 à {$a}.';
+$string['event:appeal_decided'] = 'Recours traité';
+$string['event:appeal_submitted'] = 'Recours envoyé';
+$string['event:individual_started'] = 'Test individuel commencé';
+$string['event:individual_submitted'] = 'Test individuel remis';
+$string['event:option_scratched'] = 'Option grattée';
+$string['event:phase_changed'] = 'Phase changée';
+$string['form:allgroups'] = 'Tous les groupes du cours';
+$string['form:dates'] = 'Ouvrir les phases à une date';
+$string['form:datesintro'] = 'Les dates sont facultatives. Sans elles, vous ouvrez chaque phase vous-même.';
+$string['form:gradeindividual'] = 'Note maximale, test individuel';
+$string['form:gradeindividual_help'] = 'Toutes les questions comptent autant. Saisissez 0 pour ne pas inscrire le test individuel au carnet de notes.';
+$string['form:gradeteam'] = 'Note maximale, test en équipe';
+$string['form:gradeteam_help'] = 'Chaque membre d\'une équipe reçoit la même note d\'équipe. Saisissez 0 pour ne pas inscrire le test en équipe au carnet de notes.';
+$string['form:grouping'] = 'Les équipes viennent de';
+$string['form:grouping_help'] = 'Chaque groupe est une équipe. Choisissez un groupement si le cours a aussi des groupes pour autre chose. Un étudiant doit être dans un seul de ces groupes.';
+$string['form:points'] = 'Points et notes';
+$string['form:pointspertry'] = 'Points de l\'équipe par essai';
+$string['form:pointspertry_help'] = 'Points obtenus en trouvant la bonne réponse au premier, deuxième, troisième essai et ainsi de suite, séparés par des virgules. Avec 4,2,1,0 une équipe gagne 4 points au premier grattage et 2 au deuxième. Les essais au-delà de la liste ne rapportent rien.';
+$string['form:teams'] = 'Équipes';
+$string['form:timeappeals'] = 'Ouvrir les recours';
+$string['form:timeclosed'] = 'Fermer et envoyer les notes';
+$string['form:timeindividual'] = 'Ouvrir le test individuel';
+$string['form:timeteam'] = 'Ouvrir le test en équipe';
+$string['grade_individual_name'] = 'Test individuel';
+$string['grade_team_name'] = 'Test en équipe';
+$string['gradeitem:individual'] = '{$a} (individuel)';
+$string['gradeitem:team'] = '{$a} (équipe)';
+$string['groupingname'] = 'Équipes pour {$a}';
+$string['index:none'] = 'Ce cours n\'a aucun test de préparation en équipe.';
+$string['index:phase'] = 'Phase';
+$string['listsep'] = ',';
+$string['modulename'] = 'Test de préparation en équipe';
+$string['modulename_help'] = 'Les étudiants répondent seuls à un court test. Chaque équipe refait ensuite le même test sur une carte à gratter qui montre aussitôt si une réponse est juste. Les équipes peuvent contester une question, et les deux résultats vont dans le carnet de notes. C\'est le test de préparation de l\'apprentissage en équipe (TBL).';
+$string['modulenameplural'] = 'Tests de préparation en équipe';
+$string['nav:appeals'] = 'Recours';
+$string['nav:questions'] = 'Questions';
+$string['nav:results'] = 'Résultats';
+$string['nav:teams'] = 'Équipes';
+$string['news:right'] = 'Question {$a->question} : {$a->name} a gratté {$a->letter}, la bonne réponse.';
+$string['news:wrong'] = 'Question {$a->question} : {$a->name} a gratté {$a->letter}, ce n\'est pas la bonne réponse.';
+$string['nogroup'] = 'Vous ne voyez que les équipes de vos propres groupes, et vous n\'êtes dans aucun groupe de ce cours. Demandez à être ajouté à un groupe ou à avoir accès à tous les groupes.';
+$string['none'] = 'Aucun';
+$string['open:appeals'] = 'Ouvrir les recours';
+$string['open:closed'] = 'Fermer et envoyer les notes';
+$string['open:individual'] = 'Ouvrir le test individuel';
+$string['open:team'] = 'Ouvrir le test en équipe';
+$string['outof'] = '{$a->a} sur {$a->b}';
+$string['phase:appeals'] = 'Recours';
+$string['phase:closed'] = 'Fermé';
+$string['phase:individual'] = 'Test individuel';
+$string['phase:setup'] = 'Pas commencé';
+$string['phase:team'] = 'Test en équipe';
+$string['phases'] = 'Phases de cette activité';
+$string['pluginadministration'] = 'Administration du test de préparation en équipe';
+$string['pluginname'] = 'Test de préparation en équipe';
+$string['privacy:metadata:autofinished'] = 'Si le test a été remis parce que le test en équipe s\'est ouvert.';
+$string['privacy:metadata:choice'] = 'L\'option choisie.';
+$string['privacy:metadata:decidedby'] = 'L\'enseignant qui a décidé.';
+$string['privacy:metadata:isright'] = 'Si l\'option était juste.';
+$string['privacy:metadata:reason'] = 'Ce que l\'équipe a écrit.';
+$string['privacy:metadata:reply'] = 'Ce que l\'enseignant a répondu.';
+$string['privacy:metadata:rightcount'] = 'Nombre de bonnes réponses.';
+$string['privacy:metadata:slot'] = 'Le numéro de la question.';
+$string['privacy:metadata:status'] = 'Si le recours a été accepté.';
+$string['privacy:metadata:teamid'] = 'L\'équipe.';
+$string['privacy:metadata:teamready_appeals'] = 'Recours écrits pour une équipe.';
+$string['privacy:metadata:teamready_attempts'] = 'Tests individuels.';
+$string['privacy:metadata:teamready_members'] = 'Quel étudiant est dans quelle équipe.';
+$string['privacy:metadata:teamready_responses'] = 'Réponses des tests individuels.';
+$string['privacy:metadata:teamready_scratches'] = 'Options grattées sur la carte d\'une équipe.';
+$string['privacy:metadata:timecreated'] = 'Quand cela a été fait.';
+$string['privacy:metadata:timedecided'] = 'Quand l\'enseignant a décidé.';
+$string['privacy:metadata:timefinish'] = 'Quand le test a été remis.';
+$string['privacy:metadata:timestart'] = 'Quand le test a été commencé.';
+$string['privacy:metadata:userid'] = 'La personne.';
+$string['questionnumber'] = 'Question {$a}';
+$string['questions:add'] = 'Ajouter des questions';
+$string['questions:added'] = 'Questions ajoutées : {$a}.';
+$string['questions:added1'] = 'Une question ajoutée.';
+$string['questions:addpicked'] = 'Ajouter les questions cochées';
+$string['questions:bank'] = 'Écrire ou importer des questions';
+$string['questions:category'] = '{$a->name} ({$a->count})';
+$string['questions:down'] = 'Descendre la question {$a}';
+$string['questions:from'] = 'Depuis';
+$string['questions:latest'] = 'Utiliser la dernière version';
+$string['questions:locked'] = 'Le test a commencé : les questions ne peuvent plus changer.';
+$string['questions:none'] = 'Pas encore de questions.';
+$string['questions:nothing'] = 'Il n\'y a aucune question à ajouter. Écrivez ou importez d\'abord des questions à choix multiple avec une seule bonne réponse.';
+$string['questions:up'] = 'Monter la question {$a}';
+$string['questions:which'] = 'La liste montre les questions à choix multiple avec exactement une bonne réponse.';
+$string['reset:all'] = 'Supprimer toutes les réponses, cartes à gratter, équipes et recours';
+$string['results:auto'] = 'remis à l\'ouverture du test en équipe';
+$string['results:nogrades'] = 'Les notes vont dans le carnet de notes quand vous fermez l\'activité.';
+$string['results:people'] = 'Étudiants';
+$string['results:questions'] = 'Questions';
+$string['results:questionshelp'] = 'Une faible part au premier grattage signifie que les équipes n\'ont pas su répondre non plus. Reprenez d\'abord ces questions.';
+$string['state:done'] = 'Terminé';
+$string['state:next'] = 'Plus tard';
+$string['state:now'] = 'En cours';
+$string['student:alone'] = 'Votre test individuel : {$a->right} sur {$a->count} justes.';
+$string['student:aloneno'] = 'Vous n\'avez pas passé le test individuel.';
+$string['student:cannot'] = 'Vous pouvez voir cette activité, mais pas y participer.';
+$string['student:handedin'] = 'Vous avez remis votre test à {$a}. Le test en équipe s\'ouvrira sur cette page dès que votre enseignant le lancera.';
+$string['student:notstarted'] = 'Le test individuel n\'est pas encore ouvert. Il apparaîtra sur cette page.';
+$string['summary:appeal'] = 'Un recours attend votre réponse.';
+$string['summary:appeals'] = 'Recours en attente de votre réponse : {$a}.';
+$string['summary:closed'] = 'Les notes ont été envoyées au carnet de notes le {$a}.';
+$string['summary:individual'] = 'Remis : {$a->a} étudiants sur {$a->b} dans une équipe.';
+$string['summary:setup'] = 'Pas encore commencé.';
+$string['summary:team'] = 'Bonnes réponses trouvées : {$a->a} sur {$a->b} pour toutes les équipes.';
+$string['task:openphases'] = 'Ouvrir les phases des tests de préparation en équipe à leur date';
+$string['team:none'] = 'Vous n\'êtes dans aucune équipe. Demandez à votre enseignant de vous ajouter à un groupe, puis rouvrez cette page.';
+$string['team:several'] = 'Vous êtes dans plusieurs groupes : on ne sait pas quelle équipe est la vôtre. Demandez à votre enseignant de vous laisser dans un seul groupe, puis rouvrez cette page.';
+$string['teamname'] = 'Équipe {$a}';
+$string['teamready:addinstance'] = 'Ajouter un test de préparation en équipe';
+$string['teamready:attempt'] = 'Participer comme étudiant';
+$string['teamready:decideappeals'] = 'Accepter ou refuser les recours';
+$string['teamready:manage'] = 'Choisir les questions, former les équipes et ouvrir les phases';
+$string['teamready:view'] = 'Voir l\'activité';
+$string['teamready:viewreports'] = 'Voir l\'avancement et les résultats';
+$string['teams:allgroups'] = 'Chaque groupe de ce cours est une équipe.';
+$string['teams:empty'] = 'Il n\'y a pas encore d\'équipes. Créez des groupes dans le cours ou répartissez les étudiants dans de nouvelles équipes.';
+$string['teams:fixed'] = 'Les équipes ont été fixées à l\'ouverture du test en équipe. Un étudiant qui change de groupe reste dans sa première équipe jusqu\'à votre décision.';
+$string['teams:follow'] = 'Utiliser les groupes actuels';
+$string['teams:followed'] = 'Étudiants placés dans l\'équipe de leur groupe : {$a}.';
+$string['teams:followed1'] = 'Un étudiant a été placé dans l\'équipe de son groupe.';
+$string['teams:grouping'] = 'Les équipes sont les groupes du groupement « {$a} ».';
+$string['teams:groups'] = 'Modifier les groupes';
+$string['teams:made'] = 'Nouvelles équipes : {$a}.';
+$string['teams:made1'] = 'Une nouvelle équipe.';
+$string['teams:moves'] = 'Étudiants dont le groupe n\'est plus leur équipe : {$a}. En les déplaçant, vous leur donnez les points de leur nouvelle équipe.';
+$string['teams:nobody'] = 'Personne pour l\'instant';
+$string['teams:none'] = 'Étudiants sans équipe : {$a}';
+$string['teams:number'] = 'Nombre de nouvelles équipes';
+$string['teams:several'] = 'Étudiants dans plusieurs équipes';
+$string['teams:severalhelp'] = 'Ils ne peuvent pas passer le test en équipe tant qu\'ils ne sont pas dans un seul groupe.';
+$string['teams:spread'] = 'Les répartir au hasard';
+$string['test:answered'] = 'Réponses : {$a->a} sur {$a->b}';
+$string['test:final'] = 'Vous ne pourrez plus modifier vos réponses après la remise. Les résultats s\'affichent après le test en équipe.';
+$string['test:handin'] = 'Remettre';
+$string['test:intro'] = 'Répondez seul. Nombre de questions : {$a}. Vos réponses sont enregistrées au fur et à mesure.';
+$string['test:notsaved'] = 'Votre dernière réponse n\'est pas encore enregistrée. Vérifiez votre connexion. La remise renvoie toutes les réponses.';
+$string['test:save'] = 'Enregistrer sans remettre';
+$string['test:saved'] = 'Enregistré. Réponses : {$a->a} sur {$a->b}';
+$string['test:start'] = 'Commencer';
+$string['warn:addquestions'] = 'Choisir des questions';
+$string['warn:moved'] = 'Étudiants ayant changé de groupe après la formation des équipes : {$a}.';
+$string['warn:moved1'] = 'Un étudiant a changé de groupe après la formation des équipes.';
+$string['warn:none'] = 'Étudiants sans équipe : {$a}.';
+$string['warn:none1'] = 'Un étudiant n\'a pas d\'équipe.';
+$string['warn:noquestions'] = 'Il n\'y a pas encore de questions.';
+$string['warn:several'] = 'Étudiants dans plusieurs équipes : {$a}.';
+$string['warn:several1'] = 'Un étudiant est dans plusieurs équipes.';
+$string['warn:teams'] = 'Vérifier les équipes';

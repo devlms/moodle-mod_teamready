@@ -1,0 +1,45 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_teamready/appeal
+
+    The appeal of the own team under a question.
+
+    Example context (json):
+    {
+        "cmid": 1, "sesskey": "x", "action": "#", "slot": 1, "canwrite": true, "sent": true, "reason": "The text book says otherwise.",
+        "maxlength": 5000, "show": false, "waiting": true, "accepted": false, "refused": false, "reply": ""
+    }
+}}
+{{#canwrite}}
+<details class="mod-teamready-appeal">
+    <summary>{{#sent}}{{#str}} appeal:change, mod_teamready {{/str}}{{/sent}}{{^sent}}{{#str}} appeal:write, mod_teamready {{/str}}{{/sent}}</summary>
+    <form method="post" action="{{action}}"><input type="hidden" name="id" value="{{cmid}}"><input type="hidden" name="sesskey" value="{{sesskey}}"><input type="hidden" name="action" value="appeal"><input type="hidden" name="slot" value="{{slot}}">
+        <label for="mod-teamready-reason{{slot}}">{{#str}} appeal:reason, mod_teamready {{/str}}</label>
+        <textarea class="form-control" id="mod-teamready-reason{{slot}}" name="reason" rows="4" maxlength="{{maxlength}}" required>{{reason}}</textarea>
+        <button type="submit" class="btn btn-secondary">{{#str}} appeal:send, mod_teamready {{/str}}</button>
+    </form>
+</details>
+{{#sent}}<p class="mod-teamready-note">{{#str}} appeal:waiting, mod_teamready {{/str}}</p>{{/sent}}
+{{/canwrite}}
+{{#show}}
+<div class="mod-teamready-decided">
+    <p><strong>{{#accepted}}{{#str}} appeal:accepted, mod_teamready {{/str}}{{/accepted}}{{#refused}}{{#str}} appeal:refused, mod_teamready {{/str}}{{/refused}}{{#waiting}}{{#str}} appeal:waiting, mod_teamready {{/str}}{{/waiting}}</strong></p>
+    <p class="mod-teamready-quote">{{reason}}</p>
+    {{#reply}}<p><strong>{{#str}} appeal:reply, mod_teamready {{/str}}</strong> <span class="mod-teamready-quote">{{reply}}</span></p>{{/reply}}
+</div>
+{{/show}}

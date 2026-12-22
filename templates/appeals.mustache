@@ -1,0 +1,67 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_teamready/appeals
+
+    Appeals of teams, for the teacher to decide.
+
+    Example context (json):
+    {
+        "hasappeals": true, "nogroup": false, "later": false, "full": "4",
+        "appeals": [{
+            "cmid": 1, "sesskey": "x", "action": "#", "id": 7, "slot": 1, "text": "Which cells make insulin?", "title": "Team 1, question 1",
+            "reason": "The text book says otherwise.", "by": "Ines Moreau, 12/01/27, 10:00", "waiting": true, "accepted": false,
+            "refused": false, "reply": "", "options": [{"letter": "A", "text": "Alpha cells", "right": false, "try": "Try 1"}]
+        }]
+    }
+}}
+<div class="mod-teamready">
+    {{#nogroup}}<p class="alert alert-info">{{#str}} nogroup, mod_teamready {{/str}}</p>{{/nogroup}}
+    {{^hasappeals}}{{^nogroup}}<p class="alert alert-info">{{#later}}{{#str}} appeals:later, mod_teamready {{/str}}{{/later}}{{^later}}{{#str}} appeals:none, mod_teamready {{/str}}{{/later}}</p>{{/nogroup}}{{/hasappeals}}
+    {{#hasappeals}}<p>{{#str}} appeals:rule, mod_teamready, {{full}} {{/str}}</p>{{/hasappeals}}
+    {{#appeals}}
+    <section class="mod-teamready-question" aria-labelledby="mod-teamready-a{{id}}">
+        <div class="mod-teamready-qhead">
+            <h4 id="mod-teamready-a{{id}}">{{{title}}}</h4>
+            <span class="badge {{#waiting}}bg-warning text-dark{{/waiting}}{{#accepted}}bg-success text-white{{/accepted}}{{#refused}}bg-secondary text-dark{{/refused}}">{{#waiting}}{{#str}} appeals:waiting, mod_teamready {{/str}}{{/waiting}}{{#accepted}}{{#str}} appeals:accepted, mod_teamready {{/str}}{{/accepted}}{{#refused}}{{#str}} appeals:refused, mod_teamready {{/str}}{{/refused}}</span>
+        </div>
+        <p class="mod-teamready-quote mod-teamready-reason">{{reason}}</p>
+        <p class="mod-teamready-note">{{by}}</p>
+        <details>
+            <summary>{{#str}} appeals:question, mod_teamready {{/str}}</summary>
+            <div class="mod-teamready-text">{{{text}}}</div>
+            <ul class="mod-teamready-options">
+                {{#options}}
+                <li class="{{#right}}is-right{{/right}}">
+                    <span class="mod-teamready-letter">{{letter}}</span>
+                    <div class="mod-teamready-answer">{{{text}}} {{#try}}<span class="mod-teamready-note">{{try}}</span>{{/try}}</div>
+                    <div class="mod-teamready-foil">{{#right}}<span class="mod-teamready-mark is-right">{{#pix}} i/checked, core {{/pix}} {{#str}} card:right, mod_teamready {{/str}}</span>{{/right}}</div>
+                </li>
+                {{/options}}
+            </ul>
+        </details>
+        <form method="post" action="{{action}}" class="mod-teamready-decide"><input type="hidden" name="id" value="{{cmid}}"><input type="hidden" name="sesskey" value="{{sesskey}}"><input type="hidden" name="appeal" value="{{id}}">
+            <label for="mod-teamready-reply{{id}}">{{#str}} appeals:reply, mod_teamready {{/str}}</label>
+            <textarea class="form-control" id="mod-teamready-reply{{id}}" name="reply" rows="2">{{reply}}</textarea>
+            <div class="mod-teamready-buttons">
+                {{^accepted}}<button type="submit" name="action" value="accept" class="btn btn-primary">{{#str}} appeals:accept, mod_teamready {{/str}}</button>{{/accepted}}
+                {{^refused}}<button type="submit" name="action" value="refuse" class="btn btn-outline-secondary">{{#str}} appeals:refuse, mod_teamready {{/str}}</button>{{/refused}}
+            </div>
+        </form>
+    </section>
+    {{/appeals}}
+</div>

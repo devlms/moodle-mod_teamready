@@ -1,0 +1,76 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_teamready/card
+
+    The scratch card of a team. Drawn by the server first, and by the browser after every change.
+
+    Example context (json):
+    {
+        "teamid": 1, "team": "Team 1", "solved": 1, "count": 2, "points": "2", "full": "8", "over": false, "version": "2-3",
+        "questions": [{
+            "slot": 1, "text": "Which cells make insulin?", "tries": 1, "solved": false, "closed": false, "accepted": false,
+            "points": "0", "full": "4", "next": "2",
+            "options": [
+                {"choice": 0, "letter": "A", "text": "Alpha cells", "slot": 1, "mine": true, "scratched": true, "right": false,
+                 "wrong": true, "by": "Ines Moreau", "open": false, "next": "2"},
+                {"choice": 1, "letter": "B", "text": "Beta cells", "slot": 1, "mine": false, "scratched": false, "right": false,
+                 "wrong": false, "by": "", "open": true, "next": "2"}
+            ]
+        }]
+    }
+}}
+<div data-version="{{version}}">
+    <p class="mod-teamready-total"><strong>{{#str}} card:points, mod_teamready, {"a": {{#quote}}{{points}}{{/quote}}, "b": {{#quote}}{{full}}{{/quote}}} {{/str}}</strong>
+        <span>{{#str}} card:solved, mod_teamready, {"a": {{solved}}, "b": {{count}}} {{/str}}</span></p>
+    {{#questions}}
+    <section class="mod-teamready-question{{#closed}} is-closed{{/closed}}" id="mod-teamready-q{{slot}}" aria-labelledby="mod-teamready-h{{slot}}">
+        <div class="mod-teamready-qhead">
+            <h4 id="mod-teamready-h{{slot}}">{{#str}} questionnumber, mod_teamready, {{slot}} {{/str}}</h4>
+            <span class="mod-teamready-worth">
+                {{#closed}}{{#str}} card:earned, mod_teamready, {"a": {{#quote}}{{points}}{{/quote}}, "b": {{#quote}}{{full}}{{/quote}}} {{/str}}{{/closed}}
+                {{^closed}}{{#str}} card:next, mod_teamready, {{next}} {{/str}}{{/closed}}
+            </span>
+        </div>
+        <div class="mod-teamready-text">{{{text}}}</div>
+        <ul class="mod-teamready-options">
+            {{#options}}
+            <li class="{{#right}}is-right{{/right}}{{#wrong}}is-wrong{{/wrong}}{{#picked}} is-picked{{/picked}}">
+                <span class="mod-teamready-letter">{{letter}}</span>
+                <div class="mod-teamready-answer">{{{text}}}
+                    {{#mine}}<span class="mod-teamready-note">{{#str}} card:mine, mod_teamready {{/str}}</span>{{/mine}}
+                    {{#by}}<span class="mod-teamready-note">{{#str}} card:by, mod_teamready, {{by}} {{/str}}</span>{{/by}}
+                </div>
+                <div class="mod-teamready-foil">
+                    {{#right}}<span class="mod-teamready-mark is-right">{{#pix}} i/checked, core {{/pix}} {{#str}} card:right, mod_teamready {{/str}}</span>{{/right}}
+                    {{#wrong}}<span class="mod-teamready-mark is-wrong">{{#pix}} e/cancel, core {{/pix}} {{#str}} card:wrong, mod_teamready {{/str}}</span>{{/wrong}}
+                    {{#open}}{{^picked}}<button type="button" class="mod-teamready-scratch" data-action="pick" data-slot="{{slot}}" data-choice="{{choice}}">{{#str}} card:scratch, mod_teamready {{/str}}<span class="mod-teamready-sr"> {{letter}}, {{#str}} questionnumber, mod_teamready, {{slot}} {{/str}}</span></button>{{/picked}}{{/open}}
+                </div>
+                {{#picked}}
+                <div class="mod-teamready-confirm">
+                    <span>{{#str}} card:confirm, mod_teamready, {"a": {{#quote}}{{letter}}{{/quote}}, "b": {{#quote}}{{next}}{{/quote}}} {{/str}}</span>
+                    <button type="button" class="btn btn-primary btn-sm" data-action="scratch" data-slot="{{slot}}" data-choice="{{choice}}">{{#str}} card:scratchit, mod_teamready, {{letter}} {{/str}}</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm" data-action="cancel" data-slot="{{slot}}" data-choice="{{choice}}">{{#str}} cancel {{/str}}</button>
+                </div>
+                {{/picked}}
+            </li>
+            {{/options}}
+        </ul>
+        {{#appeal}}{{> mod_teamready/appeal }}{{/appeal}}
+    </section>
+    {{/questions}}
+</div>

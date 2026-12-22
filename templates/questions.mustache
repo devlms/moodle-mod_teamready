@@ -1,0 +1,73 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_teamready/questions
+
+    Picking questions from the bank.
+
+    Example context (json):
+    {
+        "cmid": 1, "sesskey": "x", "action": "#", "editable": true, "haspicked": true, "bankurl": "#",
+        "picked": [{"slot": 1, "text": "Which cells make insulin?", "name": "Insulin", "first": true, "last": true, "newer": true, "editable": true}],
+        "hasavailable": true, "categoryid": 3, "categories": [{"id": 3, "name": "Endocrinology (12)", "selected": true}],
+        "available": [{"id": 5, "name": "Glucagon", "text": "What does glucagon do?"}]
+    }
+}}
+<div class="mod-teamready">
+    {{^editable}}<p class="alert alert-info">{{#str}} questions:locked, mod_teamready {{/str}}</p>{{/editable}}
+    {{^haspicked}}<p>{{#str}} questions:none, mod_teamready {{/str}}</p>{{/haspicked}}
+    {{#haspicked}}
+    <ol class="mod-teamready-picked">
+        {{#picked}}
+        <li>
+            <div><span>{{text}}</span> <span class="mod-teamready-note">{{{name}}}</span></div>
+            {{#editable}}
+            <form method="post" action="{{action}}" class="mod-teamready-tools"><input type="hidden" name="id" value="{{cmid}}"><input type="hidden" name="sesskey" value="{{sesskey}}"><input type="hidden" name="slot" value="{{slot}}"><input type="hidden" name="category" value="{{categoryid}}">
+                {{#newer}}<button type="submit" name="action" value="latest" class="btn btn-sm btn-outline-secondary">{{#str}} questions:latest, mod_teamready {{/str}}<span class="mod-teamready-sr"> {{slot}}</span></button>{{/newer}}
+                <button type="submit" name="action" value="up" class="btn btn-sm btn-outline-secondary"{{#first}} disabled{{/first}}>{{#pix}} t/up, core {{/pix}}<span class="mod-teamready-sr">{{#str}} questions:up, mod_teamready, {{slot}} {{/str}}</span></button>
+                <button type="submit" name="action" value="down" class="btn btn-sm btn-outline-secondary"{{#last}} disabled{{/last}}>{{#pix}} t/down, core {{/pix}}<span class="mod-teamready-sr">{{#str}} questions:down, mod_teamready, {{slot}} {{/str}}</span></button>
+                <button type="submit" name="action" value="remove" class="btn btn-sm btn-outline-secondary">{{#str}} remove {{/str}}<span class="mod-teamready-sr"> {{slot}}</span></button>
+            </form>
+            {{/editable}}
+        </li>
+        {{/picked}}
+    </ol>
+    {{/haspicked}}
+    {{#editable}}
+    <h4>{{#str}} questions:add, mod_teamready {{/str}}</h4>
+    <p>{{#str}} questions:which, mod_teamready {{/str}} <a href="{{bankurl}}">{{#str}} questions:bank, mod_teamready {{/str}}</a></p>
+    {{^hasavailable}}<p class="alert alert-info">{{#str}} questions:nothing, mod_teamready {{/str}}</p>{{/hasavailable}}
+    {{#hasavailable}}
+    <form method="get" action="{{action}}" class="mod-teamready-filter">
+        <input type="hidden" name="id" value="{{cmid}}">
+        <label for="mod-teamready-category">{{#str}} questions:from, mod_teamready {{/str}}</label>
+        <select class="form-control form-select custom-select" id="mod-teamready-category" name="category">
+            {{#categories}}<option value="{{id}}"{{#selected}} selected{{/selected}}>{{{name}}}</option>{{/categories}}
+        </select>
+        <button type="submit" class="btn btn-secondary">{{#str}} show {{/str}}</button>
+    </form>
+    <form method="post" action="{{action}}"><input type="hidden" name="id" value="{{cmid}}"><input type="hidden" name="sesskey" value="{{sesskey}}"><input type="hidden" name="action" value="add"><input type="hidden" name="category" value="{{categoryid}}">
+        <ul class="mod-teamready-available">
+            {{#available}}
+            <li><label><input type="checkbox" name="question[]" value="{{id}}"> <span>{{text}} <span class="mod-teamready-note">{{{name}}}</span></span></label></li>
+            {{/available}}
+        </ul>
+        <button type="submit" class="btn btn-primary">{{#str}} questions:addpicked, mod_teamready {{/str}}</button>
+    </form>
+    {{/hasavailable}}
+    {{/editable}}
+</div>

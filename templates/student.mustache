@@ -1,0 +1,52 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_teamready/student
+
+    The page of a student.
+
+    Example context (json):
+    {
+        "cmid": 1, "sesskey": "x", "action": "#", "phase": 1, "isindividual": true, "isteam": false, "questioncount": 10,
+        "canstart": true, "phases": {"steps": [{"name": "Individual test", "now": true, "state": "Now"}]}
+    }
+}}
+<div class="mod-teamready">
+    {{#phases}}{{> mod_teamready/phases }}{{/phases}}
+    {{#notice}}<p class="mod-teamready-notice" role="status">{{notice}}</p>{{/notice}}
+    {{#alone}}<p class="mod-teamready-alone">{{alone}}</p>{{/alone}}
+    {{#problem}}<p class="alert alert-warning">{{problem}}</p>{{/problem}}
+    {{#canstart}}
+    <div class="mod-teamready-next">
+        <p>{{#str}} test:intro, mod_teamready, {{questioncount}} {{/str}}</p>
+        <form method="post" action="{{action}}"><input type="hidden" name="id" value="{{cmid}}"><input type="hidden" name="sesskey" value="{{sesskey}}"><input type="hidden" name="action" value="start">
+            <button type="submit" class="btn btn-primary">{{#str}} test:start, mod_teamready {{/str}}</button>
+        </form>
+    </div>
+    {{/canstart}}
+    {{#test}}{{> mod_teamready/test }}{{/test}}
+    {{#card}}
+    <div class="mod-teamready-teamhead">
+        <h3>{{{team}}}</h3>
+        <p>{{members}}</p>
+    </div>
+    {{#isteam}}<p>{{#str}} card:intro, mod_teamready {{/str}}</p>{{/isteam}}
+    <p class="mod-teamready-sr" data-region="news" role="status"></p>
+    <p class="alert alert-warning" data-region="message" hidden></p>
+    <div data-region="card">{{> mod_teamready/card }}</div>
+    {{/card}}
+</div>

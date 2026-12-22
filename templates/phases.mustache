@@ -1,0 +1,38 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_teamready/phases
+
+    The phases of a test in order, with the current one marked.
+
+    Example context (json):
+    {
+        "steps": [
+            {"name": "Individual test", "now": false, "done": true, "state": "Done", "date": ""},
+            {"name": "Team test", "now": true, "done": false, "state": "Now", "date": ""},
+            {"name": "Appeals", "now": false, "done": false, "state": "Later", "date": "12/01/27, 10:00"}
+        ]
+    }
+}}
+<ol class="mod-teamready-phases" aria-label="{{#str}} phases, mod_teamready {{/str}}">
+    {{#steps}}
+    <li class="{{#now}}is-now{{/now}}{{#done}}is-done{{/done}}"{{#now}} aria-current="step"{{/now}}>
+        <span class="mod-teamready-phase">{{name}}</span>
+        <span class="mod-teamready-state">{{state}}{{#date}}: {{date}}{{/date}}</span>
+    </li>
+    {{/steps}}
+</ol>

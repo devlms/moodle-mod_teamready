@@ -1,0 +1,264 @@
+<?php
+// This file is part of Moodle - https://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+
+/**
+ * Arabic texts of mod_teamready.
+ *
+ * @package    mod_teamready
+ * @copyright  2026 DevLMS <contact@devlms.com>
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+defined('MOODLE_INTERNAL') || die();
+
+$string['advice:appeals'] = 'يمكن للفرق الآن الاعتراض كتابةً على أي سؤال. أجب عن الاعتراضات ثم أغلق النشاط.';
+$string['advice:closed'] = 'انتهى النشاط. تبيّن النتائج الأسئلة التي تحتاج إلى إعادة شرح.';
+$string['advice:individual'] = 'يجيب كل طالب بمفرده ولا يرى أي نتيجة. عند فتح اختبار الفريق تُسلَّم كل الاختبارات التي ما زالت مفتوحة بالإجابات المحفوظة حتى الآن.';
+$string['advice:setup'] = 'اختر الأسئلة وراجع الفرق، ثم افتح الاختبار الفردي.';
+$string['advice:team'] = 'يتفق الفريق على إجابة ثم يكشطها. الإجابة الخاطئة تُنقص النقاط، ثم يحاول الفريق مرة أخرى.';
+$string['appeal:accepted'] = 'قُبل الاعتراض. حصل فريقك على كامل نقاط هذا السؤال.';
+$string['appeal:change'] = 'تعديل اعتراض الفريق';
+$string['appeal:reason'] = 'لماذا السؤال أو إجابته غير صحيحين؟ اذكر المصدر، مثل رقم الصفحة في القراءة المطلوبة.';
+$string['appeal:refused'] = 'رُفض الاعتراض. تبقى النقاط كما هي.';
+$string['appeal:reply'] = 'رد المعلم:';
+$string['appeal:saved'] = 'أُرسل اعتراض فريقك.';
+$string['appeal:send'] = 'إرسال الاعتراض';
+$string['appeal:waiting'] = 'اعتراض فريقك في انتظار رد المعلم.';
+$string['appeal:write'] = 'الاعتراض على هذا السؤال';
+$string['appeals:accept'] = 'قبول ومنح كامل النقاط';
+$string['appeals:accepted'] = 'مقبول';
+$string['appeals:by'] = '{$a->name}، {$a->time}';
+$string['appeals:later'] = 'يمكن للفرق الاعتراض بعد فتح مرحلة الاعتراضات.';
+$string['appeals:none'] = 'لم يرسل أي فريق اعتراضًا.';
+$string['appeals:question'] = 'عرض السؤال وما كشطه الفريق';
+$string['appeals:refuse'] = 'رفض';
+$string['appeals:refused'] = 'مرفوض';
+$string['appeals:reply'] = 'رد على الفريق (اختياري)';
+$string['appeals:rule'] = 'يمنح قبول الاعتراض الفريقَ كامل نقاط السؤال ({$a}). ولا تتغير الدرجات الفردية.';
+$string['appeals:saved'] = 'حُفظ قرارك.';
+$string['appeals:title'] = '{$a->team}، السؤال {$a->slot}';
+$string['appeals:try'] = 'المحاولة {$a}';
+$string['appeals:waiting'] = 'في انتظار ردك';
+$string['back:appeals'] = 'إعادة فتح الاعتراضات';
+$string['back:individual'] = 'العودة إلى الاختبار الفردي';
+$string['back:setup'] = 'العودة إلى الإعداد';
+$string['back:team'] = 'العودة إلى اختبار الفريق';
+$string['card:by'] = 'كشطه: {$a}';
+$string['card:confirm'] = 'هل تكشط {$a->a}؟ نقاط الإجابة الصحيحة الآن: {$a->b}.';
+$string['card:earned'] = 'النقاط: {$a->a} من {$a->b}';
+$string['card:faster'] = 'كشط أحد أعضاء فريقك السؤال {$a} في اللحظة نفسها، فلم يُكشط شيء باسمك. انظر إلى البطاقة وقرروا من جديد.';
+$string['card:intro'] = 'اتفقوا على الإجابة قبل الكشط. يرى جميع أعضاء الفريق البطاقة نفسها، وما كُشط لا يمكن التراجع عنه.';
+$string['card:mine'] = 'إجابتك الفردية';
+$string['card:next'] = 'القيمة الآن: {$a}';
+$string['card:points'] = 'النقاط: {$a->a} من {$a->b}';
+$string['card:right'] = 'الإجابة الصحيحة';
+$string['card:scratch'] = 'اكشط';
+$string['card:scratchit'] = 'اكشط {$a}';
+$string['card:solved'] = 'الإجابات الصحيحة المكتشفة: {$a->a} من {$a->b}';
+$string['card:wrong'] = 'ليست هذه';
+$string['col:alone'] = 'صحيحة فرديًا';
+$string['col:first'] = 'صحيحة من أول كشط';
+$string['col:handedin'] = 'سُلِّم';
+$string['col:individual'] = 'الاختبار الفردي';
+$string['col:members'] = 'الأعضاء';
+$string['col:points'] = 'النقاط';
+$string['col:question'] = 'السؤال';
+$string['col:solved'] = 'الإجابات المكتشفة';
+$string['col:student'] = 'الطالب';
+$string['col:students'] = 'الطلاب';
+$string['col:team'] = 'الفريق';
+$string['col:teampoints'] = 'نقاط الفريق';
+$string['completiondetail:individual'] = 'تسليم الاختبار الفردي';
+$string['completionindividual'] = 'يجب على الطالب تسليم الاختبار الفردي';
+$string['date:appeals'] = 'تُفتح الاعتراضات:';
+$string['date:closed'] = 'يُغلق:';
+$string['date:individual'] = 'يُفتح الاختبار الفردي:';
+$string['date:team'] = 'يُفتح اختبار الفريق:';
+$string['error:attempted'] = 'بدأ بعض الطلاب بالفعل، لذلك لا يمكن العودة إلى الإعداد. أعد تعيين المقرر للبدء من جديد.';
+$string['error:busy'] = 'يستخدم شخص آخر هذا الآن. حاول مرة أخرى.';
+$string['error:dates'] = 'يجب أن تُفتح كل مرحلة بعد المرحلة التي تسبقها.';
+$string['error:decided'] = 'أجاب المعلم عن هذا الاعتراض بالفعل.';
+$string['error:everyoneplaced'] = 'لكل طالب فريق بالفعل.';
+$string['error:fullpoints'] = 'حصل فريقك بالفعل على كامل نقاط هذا السؤال.';
+$string['error:grade'] = 'أدخل رقمًا من 0 إلى 10000.';
+$string['error:handedin'] = 'سلّمت هذا الاختبار بالفعل.';
+$string['error:noquestions'] = 'اختر سؤالًا واحدًا على الأقل أولًا.';
+$string['error:notnow'] = 'هذا غير ممكن في المرحلة الحالية. تعرض الصفحة الآن المرحلة التي وصل إليها النشاط.';
+$string['error:notstarted'] = 'لم تبدأ هذا الاختبار بعد.';
+$string['error:notusable'] = 'لم يعد لأحدث إصدار من هذا السؤال إجابة صحيحة واحدة فقط، لذلك لا يمكن استخدامه هنا.';
+$string['error:otherteam'] = 'يمكنك البت في اعتراضات مجموعاتك فقط.';
+$string['error:phase'] = 'هذه المرحلة غير موجودة.';
+$string['error:points'] = 'أدخل النقاط مفصولة بفواصل من الأعلى إلى الأدنى، مثل 4,2,1,0. يجب أن يكون الرقم الأول أكبر من 0.';
+$string['error:question'] = 'هذا السؤال أو هذه الإجابة غير موجودة.';
+$string['error:reason'] = 'اكتب سبب الاعتراض على السؤال. الحد الأقصى للأحرف: {$a}.';
+$string['error:scratchdone'] = 'كُشط هذا الخيار من قبل، أو اكتُشفت الإجابة الصحيحة.';
+$string['error:scratched'] = 'كشط أحد الفرق بالفعل، لذلك لا يمكن العودة إلى الاختبار الفردي.';
+$string['error:started'] = 'لا يمكن تغيير الأسئلة بعد بدء الاختبار.';
+$string['error:teamcount'] = 'أدخل عدد الفرق من 1 إلى {$a}.';
+$string['event:appeal_decided'] = 'البت في اعتراض';
+$string['event:appeal_submitted'] = 'إرسال اعتراض';
+$string['event:individual_started'] = 'بدء الاختبار الفردي';
+$string['event:individual_submitted'] = 'تسليم الاختبار الفردي';
+$string['event:option_scratched'] = 'كشط خيار';
+$string['event:phase_changed'] = 'تغيير المرحلة';
+$string['form:allgroups'] = 'جميع مجموعات المقرر';
+$string['form:dates'] = 'فتح المراحل حسب التاريخ';
+$string['form:datesintro'] = 'التواريخ اختيارية. من دونها تفتح كل مرحلة بنفسك.';
+$string['form:gradeindividual'] = 'الدرجة القصوى للاختبار الفردي';
+$string['form:gradeindividual_help'] = 'لجميع الأسئلة الوزن نفسه. أدخل 0 لعدم إضافة الاختبار الفردي إلى سجل الدرجات.';
+$string['form:gradeteam'] = 'الدرجة القصوى لاختبار الفريق';
+$string['form:gradeteam_help'] = 'يحصل جميع أعضاء الفريق على درجة الفريق نفسها. أدخل 0 لعدم إضافة اختبار الفريق إلى سجل الدرجات.';
+$string['form:grouping'] = 'مصدر الفرق';
+$string['form:grouping_help'] = 'كل مجموعة هي فريق. اختر تجمّعًا إذا كان في المقرر مجموعات لأغراض أخرى. يجب أن يكون الطالب في مجموعة واحدة فقط من هذه المجموعات.';
+$string['form:points'] = 'النقاط والدرجات';
+$string['form:pointspertry'] = 'نقاط الفريق لكل محاولة';
+$string['form:pointspertry_help'] = 'نقاط اكتشاف الإجابة الصحيحة في المحاولة الأولى والثانية والثالثة وما بعدها، مفصولة بفواصل. مع 4,2,1,0 يحصل الفريق على 4 عند أول كشط وعلى 2 عند الثاني. المحاولات الزائدة عن القائمة لا تمنح نقاطًا.';
+$string['form:teams'] = 'الفرق';
+$string['form:timeappeals'] = 'فتح الاعتراضات';
+$string['form:timeclosed'] = 'الإغلاق وإرسال الدرجات';
+$string['form:timeindividual'] = 'فتح الاختبار الفردي';
+$string['form:timeteam'] = 'فتح اختبار الفريق';
+$string['grade_individual_name'] = 'الاختبار الفردي';
+$string['grade_team_name'] = 'اختبار الفريق';
+$string['gradeitem:individual'] = '{$a} (فردي)';
+$string['gradeitem:team'] = '{$a} (الفريق)';
+$string['groupingname'] = 'فرق {$a}';
+$string['index:none'] = 'لا توجد اختبارات جاهزية للفرق في هذا المقرر.';
+$string['index:phase'] = 'المرحلة';
+$string['listsep'] = '،';
+$string['modulename'] = 'اختبار جاهزية الفرق';
+$string['modulename_help'] = 'يجيب الطلاب عن اختبار قصير فرديًا، ثم يؤدي كل فريق الاختبار نفسه معًا على بطاقة كشط تبيّن فورًا هل الإجابة صحيحة. يمكن للفرق الاعتراض على سؤال، وتُرسل النتيجتان إلى سجل الدرجات. هذا هو اختبار الجاهزية في التعلم القائم على الفريق.';
+$string['modulenameplural'] = 'اختبارات جاهزية الفرق';
+$string['nav:appeals'] = 'الاعتراضات';
+$string['nav:questions'] = 'الأسئلة';
+$string['nav:results'] = 'النتائج';
+$string['nav:teams'] = 'الفرق';
+$string['news:right'] = 'السؤال {$a->question}: كشط {$a->name} الخيار {$a->letter}، وهو الإجابة الصحيحة.';
+$string['news:wrong'] = 'السؤال {$a->question}: كشط {$a->name} الخيار {$a->letter}، وهو ليس الإجابة الصحيحة.';
+$string['nogroup'] = 'ترى فرق مجموعاتك فقط، ولست عضوًا في أي مجموعة في هذا المقرر. اطلب إضافتك إلى مجموعة أو منحك الوصول إلى جميع المجموعات.';
+$string['none'] = 'لا يوجد';
+$string['open:appeals'] = 'فتح الاعتراضات';
+$string['open:closed'] = 'الإغلاق وإرسال الدرجات';
+$string['open:individual'] = 'فتح الاختبار الفردي';
+$string['open:team'] = 'فتح اختبار الفريق';
+$string['outof'] = '{$a->a} من {$a->b}';
+$string['phase:appeals'] = 'الاعتراضات';
+$string['phase:closed'] = 'مغلق';
+$string['phase:individual'] = 'الاختبار الفردي';
+$string['phase:setup'] = 'لم يبدأ';
+$string['phase:team'] = 'اختبار الفريق';
+$string['phases'] = 'مراحل هذا النشاط';
+$string['pluginadministration'] = 'إدارة اختبار جاهزية الفرق';
+$string['pluginname'] = 'اختبار جاهزية الفرق';
+$string['privacy:metadata:autofinished'] = 'هل سُلّم الاختبار بسبب فتح اختبار الفريق.';
+$string['privacy:metadata:choice'] = 'الخيار المختار.';
+$string['privacy:metadata:decidedby'] = 'المعلم الذي اتخذ القرار.';
+$string['privacy:metadata:isright'] = 'هل كان الخيار صحيحًا.';
+$string['privacy:metadata:reason'] = 'ما كتبه الفريق.';
+$string['privacy:metadata:reply'] = 'رد المعلم.';
+$string['privacy:metadata:rightcount'] = 'عدد الإجابات الصحيحة.';
+$string['privacy:metadata:slot'] = 'رقم السؤال.';
+$string['privacy:metadata:status'] = 'هل قُبل الاعتراض.';
+$string['privacy:metadata:teamid'] = 'الفريق.';
+$string['privacy:metadata:teamready_appeals'] = 'الاعتراضات المكتوبة باسم الفريق.';
+$string['privacy:metadata:teamready_attempts'] = 'الاختبارات الفردية.';
+$string['privacy:metadata:teamready_members'] = 'عضوية الطلاب في الفرق.';
+$string['privacy:metadata:teamready_responses'] = 'الإجابات في الاختبارات الفردية.';
+$string['privacy:metadata:teamready_scratches'] = 'الخيارات المكشوطة على بطاقة الفريق.';
+$string['privacy:metadata:timecreated'] = 'وقت حدوث ذلك.';
+$string['privacy:metadata:timedecided'] = 'وقت قرار المعلم.';
+$string['privacy:metadata:timefinish'] = 'وقت تسليم الاختبار.';
+$string['privacy:metadata:timestart'] = 'وقت بدء الاختبار.';
+$string['privacy:metadata:userid'] = 'الشخص.';
+$string['questionnumber'] = 'السؤال {$a}';
+$string['questions:add'] = 'إضافة أسئلة';
+$string['questions:added'] = 'الأسئلة المضافة: {$a}.';
+$string['questions:added1'] = 'أُضيف سؤال واحد.';
+$string['questions:addpicked'] = 'إضافة الأسئلة المحددة';
+$string['questions:bank'] = 'كتابة أسئلة أو استيرادها';
+$string['questions:category'] = '{$a->name} ({$a->count})';
+$string['questions:down'] = 'نقل السؤال {$a} إلى أسفل';
+$string['questions:from'] = 'من';
+$string['questions:latest'] = 'استخدام أحدث إصدار';
+$string['questions:locked'] = 'بدأ الاختبار، لذلك لم يعد بالإمكان تغيير الأسئلة.';
+$string['questions:none'] = 'لا توجد أسئلة بعد.';
+$string['questions:nothing'] = 'لا يوجد سؤال لإضافته. اكتب أو استورد أولًا أسئلة اختيار من متعدد لها إجابة صحيحة واحدة.';
+$string['questions:up'] = 'نقل السؤال {$a} إلى أعلى';
+$string['questions:which'] = 'تعرض القائمة أسئلة الاختيار من متعدد التي لها إجابة صحيحة واحدة فقط.';
+$string['reset:all'] = 'حذف جميع الإجابات وبطاقات الكشط والفرق والاعتراضات';
+$string['results:auto'] = 'سُلّم عند فتح اختبار الفريق';
+$string['results:nogrades'] = 'تُرسل الدرجات إلى سجل الدرجات عند إغلاق النشاط.';
+$string['results:people'] = 'الطلاب';
+$string['results:questions'] = 'الأسئلة';
+$string['results:questionshelp'] = 'انخفاض النسبة عند أول كشط يعني أن الفرق لم تتمكن من الحل معًا أيضًا. ابدأ بشرح هذه الأسئلة.';
+$string['state:done'] = 'انتهت';
+$string['state:next'] = 'لاحقًا';
+$string['state:now'] = 'الآن';
+$string['student:alone'] = 'اختبارك الفردي: {$a->right} من {$a->count} صحيحة.';
+$string['student:aloneno'] = 'لم تؤدِّ الاختبار الفردي.';
+$string['student:cannot'] = 'يمكنك عرض هذا النشاط دون المشاركة فيه.';
+$string['student:handedin'] = 'سلّمت اختبارك في {$a}. سيُفتح اختبار الفريق في هذه الصفحة حين يبدؤه المعلم.';
+$string['student:notstarted'] = 'لم يُفتح الاختبار الفردي بعد. سيظهر في هذه الصفحة عند فتحه.';
+$string['summary:appeal'] = 'اعتراض واحد في انتظار ردك.';
+$string['summary:appeals'] = 'الاعتراضات في انتظار ردك: {$a}.';
+$string['summary:closed'] = 'أُرسلت الدرجات إلى سجل الدرجات في {$a}.';
+$string['summary:individual'] = 'عدد من سلّموا: {$a->a} من {$a->b} من الطلاب المنضمين إلى فرق.';
+$string['summary:setup'] = 'لم يبدأ بعد.';
+$string['summary:team'] = 'الإجابات الصحيحة المكتشفة لدى جميع الفرق: {$a->a} من {$a->b}.';
+$string['task:openphases'] = 'فتح مراحل اختبارات جاهزية الفرق في تواريخها';
+$string['team:none'] = 'لست في فريق بعد. اطلب من معلمك إضافتك إلى مجموعة، ثم افتح هذه الصفحة مرة أخرى.';
+$string['team:several'] = 'أنت في أكثر من مجموعة، لذلك لا يمكن تحديد فريقك. اطلب من معلمك إبقاءك في مجموعة واحدة، ثم افتح هذه الصفحة مرة أخرى.';
+$string['teamname'] = 'الفريق {$a}';
+$string['teamready:addinstance'] = 'إضافة اختبار جاهزية الفرق';
+$string['teamready:attempt'] = 'المشاركة كطالب';
+$string['teamready:decideappeals'] = 'قبول الاعتراضات أو رفضها';
+$string['teamready:manage'] = 'اختيار الأسئلة وتكوين الفرق وفتح المراحل';
+$string['teamready:view'] = 'عرض النشاط';
+$string['teamready:viewreports'] = 'عرض التقدم والنتائج';
+$string['teams:allgroups'] = 'كل مجموعة في هذا المقرر هي فريق.';
+$string['teams:empty'] = 'لا توجد فرق بعد. أنشئ مجموعات في المقرر أو وزّع الطلاب على فرق جديدة.';
+$string['teams:fixed'] = 'ثُبّتت الفرق عند فتح اختبار الفريق. الطالب الذي يغيّر مجموعته يبقى في فريقه الأول ما لم تقرر غير ذلك.';
+$string['teams:follow'] = 'استخدام المجموعات الحالية';
+$string['teams:followed'] = 'الطلاب المنقولون إلى فرق مجموعاتهم: {$a}.';
+$string['teams:followed1'] = 'نُقل طالب واحد إلى فريق مجموعته.';
+$string['teams:grouping'] = 'الفرق هي مجموعات التجمّع «{$a}».';
+$string['teams:groups'] = 'تعديل المجموعات';
+$string['teams:made'] = 'الفرق الجديدة: {$a}.';
+$string['teams:made1'] = 'فريق جديد واحد.';
+$string['teams:moves'] = 'الطلاب الذين لم تعد مجموعتهم هي فريقهم: {$a}. عند نقلهم يحصلون على نقاط فريقهم الجديد.';
+$string['teams:nobody'] = 'لا أحد بعد';
+$string['teams:none'] = 'طلاب بلا فريق: {$a}';
+$string['teams:number'] = 'عدد الفرق الجديدة';
+$string['teams:several'] = 'طلاب في أكثر من فريق';
+$string['teams:severalhelp'] = 'لا يمكنهم أداء اختبار الفريق ما لم يكونوا في مجموعة واحدة فقط.';
+$string['teams:spread'] = 'توزيعهم عشوائيًا';
+$string['test:answered'] = 'الأسئلة المجابة: {$a->a} من {$a->b}';
+$string['test:final'] = 'لا يمكنك تغيير إجاباتك بعد التسليم. تظهر النتائج بعد اختبار الفريق.';
+$string['test:handin'] = 'تسليم';
+$string['test:intro'] = 'أجب بمفردك. عدد الأسئلة: {$a}. تُحفظ إجاباتك فور اختيارها.';
+$string['test:notsaved'] = 'لم تُحفظ إجابتك الأخيرة بعد. تحقق من الاتصال. عند التسليم تُرسل جميع الإجابات مرة أخرى.';
+$string['test:save'] = 'حفظ دون تسليم';
+$string['test:saved'] = 'حُفظت. الأسئلة المجابة: {$a->a} من {$a->b}';
+$string['test:start'] = 'ابدأ';
+$string['warn:addquestions'] = 'اختيار الأسئلة';
+$string['warn:moved'] = 'طلاب غيّروا مجموعاتهم بعد تثبيت الفرق: {$a}.';
+$string['warn:moved1'] = 'غيّر طالب واحد مجموعته بعد تثبيت الفرق.';
+$string['warn:none'] = 'طلاب بلا فريق: {$a}.';
+$string['warn:none1'] = 'طالب واحد بلا فريق.';
+$string['warn:noquestions'] = 'لا توجد أسئلة بعد.';
+$string['warn:several'] = 'طلاب في أكثر من فريق: {$a}.';
+$string['warn:several1'] = 'طالب واحد في أكثر من فريق.';
+$string['warn:teams'] = 'مراجعة الفرق';

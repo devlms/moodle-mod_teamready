@@ -1,0 +1,80 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_teamready/teams
+
+    The teams of a test.
+
+    Example context (json):
+    {
+        "cmid": 1, "sesskey": "x", "action": "#", "source": "Teams are the groups of this course.", "fixed": false, "groupsurl": "#",
+        "hasteams": true, "teams": [{"name": "Team 1", "count": 1, "empty": false, "members": [{"picture": "", "name": "Ines Moreau"}]}],
+        "hasnone": true, "nonecount": 1, "none": [{"picture": "", "name": "Omar Haddad"}], "canspread": true, "suggested": 1,
+        "hasseveral": false, "several": [], "hasmoves": false, "moves": 0
+    }
+}}
+<div class="mod-teamready">
+    <p>{{source}} <a href="{{groupsurl}}">{{#str}} teams:groups, mod_teamready {{/str}}</a></p>
+    {{#fixed}}<p>{{#str}} teams:fixed, mod_teamready {{/str}}</p>{{/fixed}}
+    {{#hasmoves}}
+    <div class="mod-teamready-next">
+        <p>{{#str}} teams:moves, mod_teamready, {{moves}} {{/str}}</p>
+        <form method="post" action="{{action}}"><input type="hidden" name="id" value="{{cmid}}"><input type="hidden" name="sesskey" value="{{sesskey}}"><input type="hidden" name="action" value="follow">
+            <button type="submit" class="btn btn-secondary">{{#str}} teams:follow, mod_teamready {{/str}}</button>
+        </form>
+    </div>
+    {{/hasmoves}}
+    {{#hasnone}}
+    <section class="mod-teamready-todo">
+        <h4>{{#str}} teams:none, mod_teamready, {{nonecount}} {{/str}}</h4>
+        <p class="mod-teamready-people">{{#none}}<span class="mod-teamready-person"><span aria-hidden="true">{{{picture}}}</span>{{name}}</span>{{/none}}</p>
+        {{#canspread}}
+        <form method="post" action="{{action}}" class="mod-teamready-filter"><input type="hidden" name="id" value="{{cmid}}"><input type="hidden" name="sesskey" value="{{sesskey}}"><input type="hidden" name="action" value="spread">
+            <label for="mod-teamready-number">{{#str}} teams:number, mod_teamready {{/str}}</label>
+            <input type="number" class="form-control" id="mod-teamready-number" name="number" min="1" max="{{nonecount}}" value="{{suggested}}" required>
+            <button type="submit" class="btn btn-primary">{{#str}} teams:spread, mod_teamready {{/str}}</button>
+        </form>
+        {{/canspread}}
+    </section>
+    {{/hasnone}}
+    {{#hasseveral}}
+    <section class="mod-teamready-todo">
+        <h4>{{#str}} teams:several, mod_teamready {{/str}}</h4>
+        <p>{{#str}} teams:severalhelp, mod_teamready {{/str}}</p>
+        <p class="mod-teamready-people">{{#several}}<span class="mod-teamready-person"><span aria-hidden="true">{{{picture}}}</span>{{name}}</span>{{/several}}</p>
+    </section>
+    {{/hasseveral}}
+    {{^hasteams}}<p class="alert alert-info">{{#str}} teams:empty, mod_teamready {{/str}}</p>{{/hasteams}}
+    {{#hasteams}}
+    <table class="table generaltable mod-teamready-table">
+        <thead><tr>
+            <th scope="col">{{#str}} col:team, mod_teamready {{/str}}</th>
+            <th scope="col">{{#str}} col:students, mod_teamready {{/str}}</th>
+            <th scope="col">{{#str}} col:members, mod_teamready {{/str}}</th>
+        </tr></thead>
+        <tbody>
+            {{#teams}}
+            <tr>
+                <th scope="row">{{{name}}}</th>
+                <td data-label="{{#str}} col:students, mod_teamready {{/str}}">{{count}}</td>
+                <td data-label="{{#str}} col:members, mod_teamready {{/str}}"><div class="mod-teamready-people">{{#members}}<span class="mod-teamready-person"><span aria-hidden="true">{{{picture}}}</span>{{name}}</span>{{/members}}{{#empty}}{{#str}} teams:nobody, mod_teamready {{/str}}{{/empty}}</div></td>
+            </tr>
+            {{/teams}}
+        </tbody>
+    </table>
+    {{/hasteams}}
+</div>
