@@ -17,7 +17,7 @@ You open each phase with a button, or give it a date.
 | Individual test | Each student answers alone. Answers are saved as they are chosen. Nobody is told what is right |
 | Team test | The team agrees on an answer and scratches it. A wrong answer costs points and they try again. Every member sees the same card within a few seconds, and who scratched is recorded |
 | Appeals | A team that lost points on a question can say in writing why it was wrong or unclear. The teacher accepts or refuses, with a reply. Accepted gives that team full points |
-| Closed | The individual and the team grade go to the gradebook. A later decision on an appeal sends the team's grade again |
+| Closed | The individual and the team grade go to the gradebook. From the appeals on students see the right answers, so no test can be opened again. A later decision on an appeal sends the team's grade again |
 
 ![The teacher's page while teams work](docs/screenshots/teacher.png)
 

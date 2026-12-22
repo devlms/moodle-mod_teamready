@@ -39,6 +39,9 @@ export const init = (cmid) => {
     let card = null;
     let picked = null;
     let busy = false;
+    let offline = false;
+    // Loaded now, because it cannot be fetched once the connection is gone.
+    const offlineText = getString('card:offline', 'mod_teamready');
 
     const say = (text) => {
         message.textContent = text;
@@ -126,7 +129,13 @@ export const init = (cmid) => {
         let wait = EVERY;
         try {
             await look();
+            if (offline) {
+                offline = false;
+                say('');
+            }
         } catch (error) {
+            offline = true;
+            say(await offlineText);
             wait = EVERY * 3;
         }
         window.setTimeout(tick, wait);

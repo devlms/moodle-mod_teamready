@@ -132,6 +132,23 @@ final class phases_test extends \advanced_testcase {
     }
 
     /**
+     * Once the appeals showed the right answers, no test opens again.
+     */
+    public function test_no_way_back_after_answers(): void {
+        $this->make();
+        $this->activity->set_phase(activity::TEAM);
+        $this->activity->set_phase(activity::APPEALS);
+        foreach ([activity::TEAM, activity::INDIVIDUAL, activity::SETUP] as $phase) {
+            $this->assert_error('error:answersshown', fn() => $this->activity->set_phase($phase));
+        }
+        $this->assertArrayNotHasKey('back', \mod_teamready\output\pages::teacher($this->activity, get_admin()->id));
+        $this->activity->set_phase(activity::CLOSED);
+        $this->assert_error('error:answersshown', fn() => $this->activity->set_phase(activity::TEAM));
+        $this->activity->set_phase(activity::APPEALS);
+        $this->assertSame(activity::APPEALS, $this->activity->phase());
+    }
+
+    /**
      * Back to setup throws the question usage away, so questions can change again.
      */
     public function test_back_to_setup(): void {

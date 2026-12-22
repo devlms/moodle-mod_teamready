@@ -189,6 +189,10 @@ final class activity {
             return 'error:noquestions';
         }
         if ($to < $this->phase()) {
+            // From the appeals on, everyone can see the right answers.
+            if ($to <= self::TEAM && $this->phase() >= self::APPEALS) {
+                return 'error:answersshown';
+            }
             if ($to < self::TEAM && $this->has_scratches()) {
                 return 'error:scratched';
             }

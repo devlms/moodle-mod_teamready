@@ -191,6 +191,35 @@ final class card_test extends \advanced_testcase {
     }
 
     /**
+     * With shuffled options the place of the right answer changes, and every part agrees where it is.
+     */
+    public function test_shuffled_options(): void {
+        global $DB;
+        $this->make([], 6);
+        $DB->set_field('qtype_multichoice_options', 'shuffleanswers', 1);
+        foreach ($DB->get_fieldset_select('question', 'id', "qtype = 'multichoice'") as $id) {
+            \question_bank::notify_question_edited($id);
+        }
+        $this->activity->set_phase(activity::TEAM);
+        $team = $this->team('ana');
+        $places = [];
+        foreach (questions::display($this->activity) as $slot => $question) {
+            $right = array_search('One', array_map(fn($option) => trim(strip_tags($option['text'])), $question['options']));
+            $places[$slot] = $right;
+            $this->assertSame($right, questions::right_choice($this->activity, $slot));
+            foreach (array_keys($question['options']) as $choice) {
+                $this->assertSame($choice === $right, questions::is_right($this->activity, $slot, $choice));
+            }
+            $this->scratch('ana', $slot, $right);
+            $card = card::export($this->activity, $team, $this->people['ana']->id)['questions'][$slot - 1];
+            $this->assertTrue($card['solved']);
+            $this->assertSame($right, array_search(true, array_column($card['options'], 'right')));
+        }
+        // Six shuffled questions with the right answer first in all would mean that nothing was shuffled.
+        $this->assertNotSame([0], array_values(array_unique($places)));
+    }
+
+    /**
      * After the team test the right option shows, scratched or not.
      */
     public function test_right_shows_after(): void {

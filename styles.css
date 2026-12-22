@@ -248,14 +248,10 @@
     align-items: center;
     gap: .25rem .75rem;
     margin: 0;
-    padding: .5rem .5rem .5rem .75rem;
+    padding: .5rem;
+    padding-inline-start: .75rem;
     border: 1px solid var(--tr-line);
     border-radius: .375rem;
-}
-
-[dir="rtl"] .mod-teamready-options > li,
-[dir="rtl"] .mod-teamready-choice {
-    padding: .5rem .75rem .5rem .5rem;
 }
 
 .mod-teamready-choice {

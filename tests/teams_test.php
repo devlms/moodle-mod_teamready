@@ -74,6 +74,7 @@ final class teams_test extends \advanced_testcase {
         $ana = $this->people['ana']->id;
         $first = $this->team('ana')->id;
         $this->scratch('ana', 1, 0);
+        $this->scratch('cem', 2, 1);
         groups_remove_member($this->groups[1]->id, $ana);
         groups_add_member($this->groups[2]->id, $ana);
         $this->assertEquals($first, $this->team('ana')->id);
@@ -84,7 +85,9 @@ final class teams_test extends \advanced_testcase {
         $this->assertEquals($second, $this->team('ana')->id);
         // What was scratched stays with the first team.
         $this->assertCount(1, card::scratches($first));
-        $this->assertSame([], card::scratches($second));
+        $this->assertSame([2], array_keys(card::scratches($second)));
+        // Both cards have one scratch, and still an open page must notice that this is another card.
+        $this->assertNotSame(card::version($this->activity, $first), card::version($this->activity, $second));
         $this->assertSame([], teams::moves($this->activity));
     }
 

@@ -184,7 +184,7 @@ final class card {
      */
     public static function version(activity $activity, int $teamid): string {
         global $DB;
-        return $activity->phase() . '-' . $DB->count_records('teamready_scratches', ['teamid' => $teamid]);
+        return $activity->phase() . '-' . $teamid . '-' . $DB->count_records('teamready_scratches', ['teamid' => $teamid]);
     }
 
     /**
