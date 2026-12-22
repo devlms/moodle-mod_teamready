@@ -255,7 +255,7 @@ final class activity {
             if ($from < self::TEAM && $to >= self::TEAM) {
                 individual::finish_open($this);
                 teams::form($this);
-            } else if ($to == self::INDIVIDUAL && $from > $to) {
+            } else if ($to < self::TEAM && $from >= self::TEAM) {
                 individual::reopen($this);
                 teams::dissolve($this);
             }

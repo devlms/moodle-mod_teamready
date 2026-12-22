@@ -79,16 +79,28 @@ final class teams {
 
     /**
      * Fixes the teams. Students in no group or in several are left out and shown to the teacher.
+     * The team test is open already, so a quick student may have a team and scratches: those stay as they are.
      *
      * @param activity $activity
      */
     public static function form(activity $activity): void {
-        self::dissolve($activity);
-        $live = self::live($activity);
-        foreach (self::students($activity) as $student) {
-            if (count($live[$student->id] ?? []) == 1) {
-                self::put($activity, $student->id, $live[$student->id][0]);
+        global $DB;
+        $lock = activity::lock('teams_' . $activity->record->id);
+        try {
+            $placed = $DB->get_records_menu(
+                'teamready_members',
+                ['teamreadyid' => $activity->record->id],
+                '',
+                'userid, teamid'
+            );
+            $live = self::live($activity);
+            foreach (self::students($activity) as $student) {
+                if (!isset($placed[$student->id]) && count($live[$student->id] ?? []) == 1) {
+                    self::put($activity, $student->id, $live[$student->id][0]);
+                }
             }
+        } finally {
+            $lock->release();
         }
     }
 

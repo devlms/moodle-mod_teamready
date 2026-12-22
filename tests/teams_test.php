@@ -120,6 +120,40 @@ final class teams_test extends \advanced_testcase {
     }
 
     /**
+     * The phase changes before the teams are fixed. A student who is quicker than that keeps team and scratches.
+     */
+    public function test_scratch_while_teams_are_formed(): void {
+        global $DB;
+        $this->make();
+        $this->activity->set_phase(activity::INDIVIDUAL);
+        $DB->set_field('teamready', 'phase', activity::TEAM, ['id' => $this->instance->id]);
+        $this->activity->reload();
+        $first = $this->team('ana')->id;
+        $this->assertTrue($this->scratch('ana', 1, 0));
+
+        teams::form($this->activity);
+        $this->assertEquals($first, $this->team('ana')->id);
+        $this->assertEquals($first, $this->team('ben')->id);
+        $this->assertCount(1, card::scratches($first));
+        $this->assertCount(2, teams::all($this->activity));
+    }
+
+    /**
+     * Going back before anyone scratched frees the teams, so that they follow the groups at the next start.
+     */
+    public function test_going_back_frees_teams(): void {
+        $this->make();
+        $this->activity->set_phase(activity::TEAM);
+        $this->assertCount(2, teams::all($this->activity));
+        $this->activity->set_phase(activity::SETUP);
+        $this->assertSame([], teams::all($this->activity));
+        groups_remove_member($this->groups[1]->id, $this->people['ana']->id);
+        groups_add_member($this->groups[2]->id, $this->people['ana']->id);
+        $this->activity->set_phase(activity::TEAM);
+        $this->assertSame('Team 2', $this->team('ana')->name);
+    }
+
+    /**
      * Only groups of the chosen grouping are teams.
      */
     public function test_grouping(): void {
