@@ -61,7 +61,7 @@ A data request covers the individual test, the team, what the person scratched a
 ## Sponsors
 
 <!-- sponsors:start -->
-No sponsors yet.
+No sponsors yet. [Sponsor this plugin](https://devlms.com/sponsors/?plugin=mod_teamready): your name or logo, with a link to your site, goes here and on [devlms.com/sponsors](https://devlms.com/sponsors/).
 <!-- sponsors:end -->
 
 ## License
